@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Report Content - {{ site_name }}{% endblock %}
+{% block meta_description %}Report inappropriate or broken content on {{ site_name }}. Help us maintain quality standards.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="section-title text-center mb-5">Report Content</h1>
+            
+            <div class="card p-4 mb-4">
+                <p class="text-secondary mb-4">
+                    If you find any inappropriate, broken, or copyrighted content on {{ site_name }}, please let us know. We take all reports seriously and will review them promptly.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content_url" class="form-label">Content URL</label>
+                        <input type="url" class="form-control" id="content_url" name="content_url" placeholder="https://wallyra.com/wallpapers/example" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Reason for Report</label>
+                        <select class="form-select" id="reason" name="reason" required>
+                            <option value="">Select a reason...</option>
+                            <option value="inappropriate">Inappropriate content</option>
+                            <option value="copyright">Copyright violation</option>
+                            <option value="broken">Broken link or image</option>
+                            <option value="incorrect">Incorrect information</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" placeholder="Please provide details about the issue..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-flag-fill"></i> Submit Report
+                    </button>
+                </form>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h5 class="mb-3">What happens next?</h5>
+                <ol class="text-secondary">
+                    <li class="mb-2">We will review your report within 24-48 hours</li>
+                    <li class="mb-2">If the content violates our policies, it will be removed</li>
+                    <li class="mb-2">We may contact you for additional information if needed</li>
+                    <li class="mb-2">You will receive a notification when the issue is resolved</li>
+                </ol>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{% url 'wallpaper_list' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Wallpapers
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

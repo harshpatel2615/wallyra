@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}My Favourites - {{ site_name }}{% endblock %}
+{% block meta_description %}View your favourite wallpapers on {{ site_name }}. Save and organize your best picks.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="section-title">My Favourites</h1>
+        <p class="text-secondary">Your saved wallpapers will appear here</p>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="row g-4">
+        {% for wallpaper in wallpapers %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card wallpaper-card h-100">
+                <a href="{% url 'wallpaper_detail' wallpaper.slug %}" class="text-decoration-none">
+                    {% if wallpaper.thumbnail_image %}
+                    <img src="{{ wallpaper.thumbnail_image.url }}" alt="{{ wallpaper.title }}" class="card-img-top" loading="lazy">
+                    {% elif wallpaper.preview_image %}
+                    <img src="{{ wallpaper.preview_image.url }}" alt="{{ wallpaper.title }}" class="card-img-top" loading="lazy">
+                    {% elif wallpaper.original_image %}
+                    <img src="{{ wallpaper.original_image.url }}" alt="{{ wallpaper.title }}" class="card-img-top" loading="lazy">
+                    {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="bi bi-image fs-1 text-muted"></i>
+                    </div>
+                    {% endif %}
+                </a>
+                <div class="card-body p-3">
+                    <h6 class="card-title text-truncate mb-2">
+                        <a href="{% url 'wallpaper_detail' wallpaper.slug %}" class="text-decoration-none text-white">{{ wallpaper.title }}</a>
+                    </h6>
+                    <button class="btn btn-sm btn-danger w-100" onclick="removeFavourite({{ wallpaper.id }})">
+                        <i class="bi bi-heart-fill"></i> Remove
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-heart fs-1 text-muted"></i>
+        <h3 class="mt-3 text-secondary">Sign in to view your favourites</h3>
+        <p class="text-secondary">Create an account to save wallpapers across devices</p>
+        <a href="{% url 'login' %}" class="btn btn-primary">Sign In</a>
+        <a href="{% url 'register' %}" class="btn btn-outline-primary ms-2">Create Account</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

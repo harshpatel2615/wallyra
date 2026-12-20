@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 mx-auto text-center">
+            <div class="card p-5">
+                <h1 class="display-1 fw-bold text-success">404</h1>
+                <h2 class="mb-4">Page Not Found</h2>
+                <p class="text-secondary mb-4">
+                    Oops! The page you're looking for doesn't exist or has been moved.
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'home' %}" class="btn btn-primary">
+                        <i class="bi bi-house"></i> Go Home
+                    </a>
+                    <a href="{% url 'wallpaper_list' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-images"></i> Browse Wallpapers
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

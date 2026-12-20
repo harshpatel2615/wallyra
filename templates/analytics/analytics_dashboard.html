@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics Dashboard - {{ site_name }}{% endblock %}
+{% block meta_description %}Admin analytics dashboard for {{ site_name }}. View visitor statistics, download counts, and traffic trends.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="section-title text-center mb-5">Analytics Dashboard</h1>
+    
+    <!-- Overview Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card p-4">
+                <h6 class="text-secondary mb-2">Total Wallpapers</h6>
+                <h3 class="display-6 fw-bold text-success">{{ total_wallpapers }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4">
+                <h6 class="text-secondary mb-2">Total Categories</h6>
+                <h3 class="display-6 fw-bold text-primary">{{ total_categories }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4">
+                <h6 class="text-secondary mb-2">Total Downloads</h6>
+                <h3 class="display-6 fw-bold text-warning">{{ total_downloads }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4">
+                <h6 class="text-secondary mb-2">Total Views</h6>
+                <h3 class="display-6 fw-bold text-info">{{ total_views }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card p-4">
+                <h5 class="mb-4">Daily Visitors (Last 30 Days)</h5>
+                <canvas id="visitorsChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card p-4">
+                <h5 class="mb-4">Daily Downloads (Last 30 Days)</h5>
+                <canvas id="downloadsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card p-4">
+                <h5 class="mb-4">Category Distribution</h5>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card p-4">
+                <h5 class="mb-4">Traffic Overview</h5>
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Most Viewed Wallpapers -->
+    <div class="card p-4 mb-4">
+        <h5 class="mb-4">Most Viewed Wallpapers</h5>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Views</th>
+                        <th>Downloads</th>
+                        <th>Resolution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for wallpaper in most_viewed %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'wallpaper_detail' wallpaper.slug %}" class="text-decoration-none text-white">
+                                {{ wallpaper.title }}
+                            </a>
+                        </td>
+                        <td>{{ wallpaper.view_count }}</td>
+                        <td>{{ wallpaper.download_count }}</td>
+                        <td>{{ wallpaper.resolution }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary">No data yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Most Downloaded Wallpapers -->
+    <div class="card p-4 mb-4">
+        <h5 class="mb-4">Most Downloaded Wallpapers</h5>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Downloads</th>
+                        <th>Views</th>
+                        <th>Resolution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for wallpaper in most_downloaded_wallpapers %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'wallpaper_detail' wallpaper.slug %}" class="text-decoration-none text-white">
+                                {{ wallpaper.title }}
+                            </a>
+                        </td>
+                        <td>{{ wallpaper.download_count }}</td>
+                        <td>{{ wallpaper.view_count }}</td>
+                        <td>{{ wallpaper.resolution }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary">No data yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Recent Downloads -->
+    <div class="card p-4">
+        <h5 class="mb-4">Recent Downloads</h5>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Wallpaper</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>IP Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for download in recent_downloads %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'wallpaper_detail' download.wallpaper.slug %}" class="text-decoration-none text-white">
+                                {{ download.wallpaper.title }}
+                            </a>
+                        </td>
+                        <td>{{ download.user.username|default:"Anonymous" }}</td>
+                        <td>{{ download.downloaded_at|date:"M d, Y H:i" }}</td>
+                        <td>{{ download.ip_address|default:"N/A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary">No downloads yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Daily Visitors Chart
+const visitorsCtx = document.getElementById('visitorsChart').getContext('2d');
+new Chart(visitorsCtx, {
+    type: 'line',
+    data: {
+        labels: {{ daily_labels|safe }},
+        datasets: [{
+            label: 'Daily Visitors',
+            data: {{ daily_visitors|safe }},
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#a3a3a3' }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            },
+            x: {
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            }
+        }
+    }
+});
+
+// Daily Downloads Chart
+const downloadsCtx = document.getElementById('downloadsChart').getContext('2d');
+new Chart(downloadsCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ daily_labels|safe }},
+        datasets: [{
+            label: 'Daily Downloads',
+            data: {{ daily_downloads|safe }},
+            backgroundColor: '#10b981'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#a3a3a3' }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            },
+            x: {
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            }
+        }
+    }
+});
+
+// Category Distribution Chart
+const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+new Chart(categoryCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [{% for stat in category_stats %}'{{ stat.name }}'{% if not forloop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            data: [{% for stat in category_stats %}{{ stat.count }}{% if not forloop.last %},{% endif %}{% endfor %}],
+            backgroundColor: [
+                '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6',
+                '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'right',
+                labels: { color: '#a3a3a3' }
+            }
+        }
+    }
+});
+
+// Traffic Overview Chart
+const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+new Chart(trafficCtx, {
+    type: 'line',
+    data: {
+        labels: {{ daily_labels|safe }},
+        datasets: [
+            {
+                label: 'Visitors',
+                data: {{ daily_visitors|safe }},
+                borderColor: '#10b981',
+                tension: 0.4
+            },
+            {
+                label: 'Downloads',
+                data: {{ daily_downloads|safe }},
+                borderColor: '#3b82f6',
+                tension: 0.4
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#a3a3a3' }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            },
+            x: {
+                ticks: { color: '#a3a3a3' },
+                grid: { color: '#333' }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

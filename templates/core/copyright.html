@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Copyright and License - {{ site_name }}{% endblock %}
+{% block meta_description %}Copyright and license information for {{ site_name }}. Learn about usage rights and licensing options.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="section-title text-center mb-5">Copyright and License</h1>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Copyright Notice</h3>
+                <p class="text-secondary mb-4">
+                    All photographs, images, and content on {{ site_name }} are copyrighted by HarshClicks unless otherwise stated. All rights are reserved.
+                </p>
+                <p class="text-secondary">
+                    The wallpapers displayed on this website are original works of photography created by HarshClicks. Unauthorized reproduction, distribution, or commercial use is strictly prohibited without explicit written permission.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Personal Use License</h3>
+                <p class="text-secondary mb-4">
+                    All wallpapers on {{ site_name }} are available for free personal use. Personal use includes:
+                </p>
+                <ul class="text-secondary mb-4">
+                    <li>Using as desktop wallpaper on personal computers</li>
+                    <li>Using as lock screen or home screen wallpaper on mobile devices</li>
+                    <li>Using as background for personal social media profiles</li>
+                    <li>Personal enjoyment and viewing</li>
+                </ul>
+                <p class="text-secondary">
+                    Personal use does NOT include redistribution, resale, or commercial application.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Commercial License</h3>
+                <p class="text-secondary mb-4">
+                    For commercial use of our wallpapers, you must obtain a commercial license. Commercial use includes:
+                </p>
+                <ul class="text-secondary mb-4">
+                    <li>Using in commercial products or merchandise</li>
+                    <li>Using in advertising or marketing materials</li>
+                    <li>Using in websites or applications for commercial purposes</li>
+                    <li>Redistribution or resale</li>
+                    <li>Use in print publications</li>
+                </ul>
+                <p class="text-secondary">
+                    To obtain a commercial license, please contact us through our contact page with details about your intended use.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Attribution</h3>
+                <p class="text-secondary">
+                    While attribution is not required for personal use, it is appreciated. When sharing our wallpapers on social media or other platforms, we encourage you to credit {{ site_name }} and HarshClicks.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Prohibited Uses</h3>
+                <p class="text-secondary mb-4">
+                    The following uses are strictly prohibited without explicit permission:
+                </p>
+                <ul class="text-secondary mb-4">
+                    <li>Claiming the images as your own work</li>
+                    <li>Removing or altering copyright notices</li>
+                    <li>Selling or redistributing the images</li>
+                    <li>Using the images in offensive or inappropriate contexts</li>
+                    <li>Using the images to create competing products</li>
+                    <li>Using AI or other tools to modify or derive new works from our images</li>
+                </ul>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">License Types</h3>
+                <p class="text-secondary mb-4">
+                    Each wallpaper on our site may have a specific license type indicated on its detail page:
+                </p>
+                <ul class="text-secondary mb-4">
+                    <li><strong>Free for Personal Use:</strong> Standard personal use license</li>
+                    <li><strong>CC0 (Public Domain):</strong> No rights reserved, free for any use</li>
+                    <li><strong>CC BY (Attribution):</strong> Free for any use with attribution</li>
+                    <li><strong>Commercial License:</strong> Requires explicit permission</li>
+                </ul>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Contact for Licensing</h3>
+                <p class="text-secondary">
+                    If you have questions about licensing or would like to obtain a commercial license, please contact us through our contact page. We offer flexible licensing options to suit various needs.
+                </p>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-envelope"></i> Contact for Licensing
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

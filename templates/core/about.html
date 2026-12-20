@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - {{ site_name }}{% endblock %}
+{% block meta_description %}Learn about {{ site_name }} - your source for high-quality original photography wallpapers. Captured by nature, created for your screen.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="section-title text-center mb-5">About {{ site_name }}</h1>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Our Story</h3>
+                <p class="text-secondary">
+                    {{ site_name }} is a passion project dedicated to bringing you stunning, high-quality wallpapers captured through original photography. Every image you find here is carefully photographed and curated to transform your device screens into windows of natural beauty.
+                </p>
+                <p class="text-secondary">
+                    Founded with a love for nature and photography, we believe that everyone deserves access to beautiful imagery without barriers. That's why all our wallpapers are available for free download without compulsory registration.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Our Mission</h3>
+                <p class="text-secondary">
+                    {{ site_tagline }}. We strive to provide the highest quality original photography wallpapers that inspire and delight. Our mission is to make beautiful imagery accessible to everyone, whether you're looking for a serene nature scene, a dramatic sunset, or an aesthetic dark wallpaper.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">What We Offer</h3>
+                <ul class="text-secondary">
+                    <li>High-resolution original photography wallpapers</li>
+                    <li>Free downloads without registration</li>
+                    <li>Diverse categories: Nature, Sunset, Mountains, Ocean, and more</li>
+                    <li>Regular updates with fresh content</li>
+                    <li>Mobile and desktop optimized wallpapers</li>
+                    <li>Photography tips and tutorials on our blog</li>
+                </ul>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Photographer</h3>
+                <p class="text-secondary">
+                    All photographs on {{ site_name }} are captured by HarshClicks. With a keen eye for natural beauty and perfect lighting moments, each wallpaper tells a unique story of the world around us.
+                </p>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Usage Rights</h3>
+                <p class="text-secondary">
+                    Our wallpapers are free for personal use. For commercial licensing or usage rights, please contact us directly. Please respect the photographer's work and do not redistribute or sell the images without permission.
+                </p>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{% url 'wallpaper_list' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-images"></i> Browse Wallpapers
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg ms-2">
+                    <i class="bi bi-envelope"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - {{ site_name }}{% endblock %}
+{% block meta_description %}Get in touch with {{ site_name }}. Have questions or feedback? We'd love to hear from you.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="section-title text-center mb-5">Contact Us</h1>
+            
+            <div class="card p-4 mb-4">
+                <h3 class="mb-3">Get in Touch</h3>
+                <p class="text-secondary mb-4">
+                    Have a question, suggestion, or just want to say hello? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="bi bi-envelope-fill fs-1 text-success mb-3"></i>
+                        <h5>Email</h5>
+                        <p class="text-secondary">contact@wallyra.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="bi bi-clock-fill fs-1 text-primary mb-3"></i>
+                        <h5>Response Time</h5>
+                        <p class="text-secondary">Within 24-48 hours</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="bi bi-chat-dots-fill fs-1 text-warning mb-3"></i>
+                        <h5>Social Media</h5>
+                        <p class="text-secondary">Connect with us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

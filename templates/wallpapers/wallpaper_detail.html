@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ wallpaper.title }} - {{ site_name }}{% endblock %}
+{% block meta_description %}{{ wallpaper.description|truncatewords:30 }} Download {{ wallpaper.title }} wallpaper in {{ wallpaper.resolution }}. {{ wallpaper.tagline }}{% endblock %}
+{% block og_image %}{% if wallpaper.preview_image %}{{ request.build_absolute_uri }}{{ wallpaper.preview_image.url }}{% elif wallpaper.original_image %}{{ request.build_absolute_uri }}{{ wallpaper.original_image.url }}{% endif %}{% endblock %}
+{% block twitter_image %}{% if wallpaper.preview_image %}{{ request.build_absolute_uri }}{{ wallpaper.preview_image.url }}{% elif wallpaper.original_image %}{{ request.build_absolute_uri }}{{ wallpaper.original_image.url }}{% endif %}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "name": "{{ wallpaper.title }}",
+  "description": "{{ wallpaper.description|escapejs }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ wallpaper.photographer_name }}"
+  },
+  "contentUrl": "{% if wallpaper.original_image %}{{ request.build_absolute_uri }}{{ wallpaper.original_image.url }}{% endif %}",
+  "thumbnailUrl": "{% if wallpaper.thumbnail_image %}{{ request.build_absolute_uri }}{{ wallpaper.thumbnail_image.url }}{% elif wallpaper.preview_image %}{{ request.build_absolute_uri }}{{ wallpaper.preview_image.url }}{% endif %}",
+  "uploadDate": "{{ wallpaper.created_at|date:'Y-m-d' }}",
+  "width": "{{ wallpaper.width }}",
+  "height": "{{ wallpaper.height }}",
+  "license": "{{ wallpaper.get_license_type_display }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ site_name }}",
+    "url": "{{ request.build_absolute_uri }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Wallpaper Preview -->
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-body p-0">
+                    {% if wallpaper.preview_image %}
+                    <img src="{{ wallpaper.preview_image.url }}" alt="{{ wallpaper.title }}" class="img-fluid w-100">
+                    {% elif wallpaper.original_image %}
+                    <img src="{{ wallpaper.original_image.url }}" alt="{{ wallpaper.title }}" class="img-fluid w-100">
+                    {% else %}
+                    <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 500px;">
+                        <i class="bi bi-image fs-1 text-muted"></i>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Download Button -->
+            <div class="d-grid gap-2 mt-4">
+                <a href="{% url 'download_wallpaper' wallpaper.slug %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-download"></i> Download Wallpaper
+                </a>
+                <button class="btn btn-outline-primary" onclick="toggleFavourite({{ wallpaper.id }})">
+                    <i class="bi bi-heart"></i> Add to Favourites
+                </button>
+            </div>
+        </div>
+        
+        <!-- Wallpaper Details -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">{{ wallpaper.title }}</h2>
+                    <p class="text-secondary">{{ wallpaper.description }}</p>
+                    
+                    <hr class="border-secondary">
+                    
+                    <h5 class="mb-3">Image Details</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><strong>Resolution:</strong> {{ wallpaper.resolution }}</li>
+                        <li class="mb-2"><strong>Dimensions:</strong> {{ wallpaper.width }} x {{ wallpaper.height }} pixels</li>
+                        <li class="mb-2"><strong>Aspect Ratio:</strong> {{ wallpaper.aspect_ratio }}</li>
+                        <li class="mb-2"><strong>Orientation:</strong> {{ wallpaper.get_orientation_display }}</li>
+                        <li class="mb-2"><strong>File Size:</strong> {{ wallpaper.file_size|filesizeformat }}</li>
+                        <li class="mb-2"><strong>Format:</strong> {{ wallpaper.file_format }}</li>
+                    </ul>
+                    
+                    <hr class="border-secondary">
+                    
+                    <h5 class="mb-3">Photography Info</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><strong>Photographer:</strong> {{ wallpaper.photographer_name }}</li>
+                        {% if wallpaper.photography_location %}
+                        <li class="mb-2"><strong>Location:</strong> {{ wallpaper.photography_location }}</li>
+                        {% endif %}
+                        {% if wallpaper.camera_details %}
+                        <li class="mb-2"><strong>Camera:</strong> {{ wallpaper.camera_details }}</li>
+                        {% endif %}
+                        {% if wallpaper.photography_date %}
+                        <li class="mb-2"><strong>Date:</strong> {{ wallpaper.photography_date|date:"F d, Y" }}</li>
+                        {% endif %}
+                    </ul>
+                    
+                    <hr class="border-secondary">
+                    
+                    <h5 class="mb-3">Statistics</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><strong>Views:</strong> {{ wallpaper.view_count }}</li>
+                        <li class="mb-2"><strong>Downloads:</strong> {{ wallpaper.download_count }}</li>
+                    </ul>
+                    
+                    <hr class="border-secondary">
+                    
+                    <h5 class="mb-3">Categories</h5>
+                    <div class="mb-3">
+                        {% for category in wallpaper.categories.all %}
+                        <a href="{% url 'wallpaper_by_category' category.slug %}" class="badge bg-success me-1 mb-1 text-decoration-none">
+                            {{ category.name }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    
+                    <h5 class="mb-3">Tags</h5>
+                    <div class="mb-3">
+                        {% for tag in wallpaper.tags.all %}
+                        <a href="{% url 'wallpaper_by_tag' tag.slug %}" class="badge bg-secondary me-1 mb-1 text-decoration-none">
+                            {{ tag.name }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    
+                    <hr class="border-secondary">
+                    
+                    <h5 class="mb-3">License</h5>
+                    <p class="text-secondary">{{ wallpaper.get_license_type_display }}</p>
+                    {% if wallpaper.copyright_info %}
+                    <p class="text-secondary small">{{ wallpaper.copyright_info }}</p>
+                    {% endif %}
+                    
+                    <hr class="border-secondary">
+                    
+                    <!-- Share Buttons -->
+                    <h5 class="mb-3">Share</h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnFacebook()">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnTwitter()">
+                            <i class="bi bi-twitter-x"></i>
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnPinterest()">
+                            <i class="bi bi-pinterest"></i>
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="copyLink()">
+                            <i class="bi bi-link-45deg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Wallpapers -->
+    {% if related_wallpapers %}
+    <div class="mt-5">
+        <h3 class="section-title mb-4">Related Wallpapers</h3>
+        <div class="row g-4">
+            {% for related in related_wallpapers %}
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card wallpaper-card h-100">
+                    <a href="{% url 'wallpaper_detail' related.slug %}" class="text-decoration-none">
+                        {% if related.thumbnail_image %}
+                        <img src="{{ related.thumbnail_image.url }}" alt="{{ related.title }}" class="card-img-top" loading="lazy">
+                        {% elif related.preview_image %}
+                        <img src="{{ related.preview_image.url }}" alt="{{ related.title }}" class="card-img-top" loading="lazy">
+                        {% elif related.original_image %}
+                        <img src="{{ related.original_image.url }}" alt="{{ related.title }}" class="card-img-top" loading="lazy">
+                        {% else %}
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 150px;">
+                            <i class="bi bi-image fs-3 text-muted"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body p-2">
+                            <h6 class="card-title text-truncate mb-0 small">
+                                <a href="{% url 'wallpaper_detail' related.slug %}" class="text-decoration-none text-white">{{ related.title }}</a>
+                            </h6>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function shareOnFacebook() {
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+}
+
+function shareOnTwitter() {
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent('{{ wallpaper.title }} - {{ site_tagline }}');
+    window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+}
+
+function shareOnPinterest() {
+    const url = encodeURIComponent(window.location.href);
+    const description = encodeURIComponent('{{ wallpaper.title }}');
+    {% if wallpaper.preview_image %}
+    const media = encodeURIComponent('{{ request.build_absolute_uri }}{{ wallpaper.preview_image.url }}');
+    {% elif wallpaper.original_image %}
+    const media = encodeURIComponent('{{ request.build_absolute_uri }}{{ wallpaper.original_image.url }}');
+    {% else %}
+    const media = '';
+    {% endif %}
+    window.open(`https://pinterest.com/pin/create/button/?url=${url}&media=${media}&description=${description}`, '_blank');
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+        alert('Link copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /accounts/
+Disallow: /analytics/
+Disallow: /media/
+
+Sitemap: {{ request.build_absolute_uri }}/sitemap.xml
